@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>juros compostos — simulador · filipe de andrade</title>
+<meta name="description" content="simulador de juros compostos com aportes mensais, gráfico e tabela ano a ano.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared.css">
+<style>
+.grid{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+.field{margin-bottom:22px}.field:last-child{margin-bottom:0}
+.val{font-size:15px;color:#fff;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.kpi{background:linear-gradient(180deg,#1d1d1f,#161617);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:22px}
+.kpi small{color:var(--gray);font-size:13px;display:block;margin-bottom:8px}
+.kpi b{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.03em}
+.kpi.azul b{background:linear-gradient(100deg,#a7c8ff,#2997ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+canvas{width:100%;height:300px;display:block}
+.legend{display:flex;gap:22px;color:var(--muted);font-size:13.5px;margin-bottom:12px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:8px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="../../">← portfólio</a><span class="brand">filipe.</span></div>
+  <header class="hero">
+    <p class="eyebrow">demo · finanças</p>
+    <h1>juros compostos,<br><span class="grad">sem mistério.</span></h1>
+    <p class="lede">mexe nos valores e vê a curva: quanto você coloca, quanto rende e onde os juros passam a trabalhar por você. simulação educacional — não é recomendação de investimento.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <div class="field"><label for="inicial">aporte inicial · <span class="val" id="vInicial"></span></label>
+        <input type="range" id="inicial" min="0" max="100000" step="500" value="5000"></div>
+      <div class="field"><label for="mensal">aporte mensal · <span class="val" id="vMensal"></span></label>
+        <input type="range" id="mensal" min="0" max="10000" step="50" value="500"></div>
+      <div class="field"><label for="taxa">taxa ao ano · <span class="val" id="vTaxa"></span></label>
+        <input type="range" id="taxa" min="0" max="20" step="0.25" value="10"></div>
+      <div class="field"><label for="anos">prazo · <span class="val" id="vAnos"></span></label>
+        <input type="range" id="anos" min="1" max="40" step="1" value="15"></div>
+    </div>
+    <div>
+      <div class="kpis">
+        <div class="kpi azul"><small>patrimônio final</small><b id="kFinal">—</b></div>
+        <div class="kpi"><small>total investido</small><b id="kInvestido">—</b></div>
+        <div class="kpi"><small>juros acumulados</small><b id="kJuros">—</b></div>
+      </div>
+      <div class="card" style="margin-bottom:22px">
+        <div class="legend"><span><i style="background:#2997ff"></i>patrimônio</span><span><i style="background:#86868b"></i>total investido</span></div>
+        <canvas id="grafico" role="img" aria-label="gráfico da evolução do patrimônio ao longo dos anos"></canvas>
+      </div>
+      <div class="card scroll">
+        <table><thead><tr><th>ano</th><th>investido</th><th>juros no ano</th><th>patrimônio</th></tr></thead><tbody id="corpo"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">cálculo mês a mês, com a taxa anual convertida pra mensal. sem imposto, sem taxa de custódia, sem promessa.<br><a href="../../#projetos">← voltar pros projetos</a></p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

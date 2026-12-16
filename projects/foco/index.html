@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>foco — pomodoro + tarefas · filipe de andrade</title>
+<meta name="description" content="timer pomodoro com anel de progresso, tarefas e sessões salvas no navegador.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared.css">
+<style>
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.timer{text-align:center}
+.ringwrap{position:relative;width:270px;height:270px;margin:8px auto 6px}
+svg.ring{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#2c2c2e;stroke-width:12}
+.ring-fg{fill:none;stroke:url(#rg);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+.clock{position:absolute;inset:0;display:grid;place-content:center;gap:4px}
+.clock b{font-size:58px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.clock span{color:var(--gray);font-size:14px}
+.presets{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.preset{border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:980px;padding:9px 18px;font:500 14.5px var(--font);cursor:pointer}
+.preset.ativo{background:var(--blue-deep);border-color:var(--blue-deep)}
+.acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;gap:34px;justify-content:center;margin-top:24px;color:var(--gray);font-size:13.5px}
+.stats b{display:block;color:#fff;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.addrow{display:flex;gap:10px;margin-bottom:16px}
+ul.tarefas{list-style:none}
+ul.tarefas li{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+ul.tarefas li:last-child{border-bottom:0}
+ul.tarefas input[type=checkbox]{width:21px;height:21px;accent-color:var(--blue-deep);flex:none;cursor:pointer}
+ul.tarefas span{flex:1;font-size:16.5px;word-break:break-word}
+ul.tarefas li.feita span{color:var(--gray);text-decoration:line-through}
+.del{background:none;border:0;color:var(--gray);font-size:19px;cursor:pointer;padding:2px 6px}
+.del:hover{color:#ff6961}
+.vazio{color:var(--gray);padding:14px 4px;font-size:15px}
+h2{font-size:24px;font-weight:600;letter-spacing:-.03em;margin-bottom:18px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="../../">← portfólio</a><span class="brand">filipe.</span></div>
+  <header class="hero">
+    <p class="eyebrow">demo · produtividade</p>
+    <h1>foco<span class="grad">.</span></h1>
+    <p class="lede">pomodoro com anel de progresso e lista de tarefas. tudo fica salvo no teu navegador — fecha a aba, volta depois, continua de onde parou.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card timer">
+      <div class="ringwrap">
+        <svg class="ring" width="270" height="270" viewBox="0 0 270 270" aria-hidden="true">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6db9ff"/><stop offset="1" stop-color="#0040dd"/></linearGradient></defs>
+          <circle class="ring-bg" cx="135" cy="135" r="122"></circle>
+          <circle class="ring-fg" id="anel" cx="135" cy="135" r="122"></circle>
+        </svg>
+        <div class="clock"><b id="relogio">25:00</b><span id="modo">pronto pra focar</span></div>
+      </div>
+      <div class="presets" role="group" aria-label="duração">
+        <button class="preset ativo" data-min="25" data-nome="foco" type="button">foco · 25</button>
+        <button class="preset" data-min="50" data-nome="foco longo" type="button">foco longo · 50</button>
+        <button class="preset" data-min="5" data-nome="pausa" type="button">pausa · 5</button>
+        <button class="preset" data-min="15" data-nome="pausa longa" type="button">pausa longa · 15</button>
+      </div>
+      <div class="acoes">
+        <button class="btn" id="play" type="button">começar</button>
+        <button class="btn ghost" id="reset" type="button">zerar</button>
+      </div>
+      <div class="stats">
+        <div><b id="sessoes">0</b>sessões concluídas</div>
+        <div><b id="minutos">0</b>minutos de foco</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>tarefas da sessão</h2>
+      <form class="addrow" id="form">
+        <input type="text" id="nova" placeholder="o que tu vai fazer agora?" maxlength="120" autocomplete="off">
+        <button class="btn" type="submit">adicionar</button>
+      </form>
+      <ul class="tarefas" id="lista"></ul>
+      <p class="vazio" id="vazio">nenhuma tarefa ainda. escreve a primeira aí em cima.</p>
+    </div>
+  </div>
+
+  <p class="foot">sem conta, sem servidor: tarefas e sessões vivem no localstorage do teu navegador.<br><a href="../../#projetos">← voltar pros projetos</a></p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

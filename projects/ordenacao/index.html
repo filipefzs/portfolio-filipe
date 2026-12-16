@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ordenação visualizada — algoritmos · filipe de andrade</title>
+<meta name="description" content="visualizador animado de bubble, insertion, selection e quicksort, passo a passo.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared.css">
+<style>
+.controls{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;margin-bottom:20px}
+.barras{display:flex;align-items:flex-end;gap:3px;height:340px;padding-top:10px}
+.barras i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#e8e8ed,#8e8e93);min-height:6px}
+.barras i.comparando{background:linear-gradient(180deg,#ffd60a,#ff9f0a)}
+.barras i.trocando{background:linear-gradient(180deg,#6db9ff,#0040dd)}
+.barras i.pronto{background:linear-gradient(180deg,#5eead4,#0a84ff)}
+.acoes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:24px 0 6px}
+.stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;color:var(--gray);font-size:13.5px;text-align:center;margin-top:18px}
+.stats b{display:block;color:#fff;font-size:26px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.explica{margin-top:22px;color:var(--muted);font-size:16px;line-height:1.6}
+.explica b{color:#fff}
+@media(max-width:760px){.controls{grid-template-columns:1fr}.barras{height:260px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="../../">← portfólio</a><span class="brand">filipe.</span></div>
+  <header class="hero">
+    <p class="eyebrow">demo · algoritmos</p>
+    <h1>ordenação,<br><span class="grad">visualizada.</span></h1>
+    <p class="lede">quatro jeitos de ordenar a mesma lista, animados passo a passo. amarelo compara, azul troca, verde-azulado já está no lugar.</p>
+  </header>
+
+  <div class="controls">
+    <div><label for="algoritmo">algoritmo</label>
+      <select id="algoritmo">
+        <option value="bubble">bubble sort</option>
+        <option value="insertion">insertion sort</option>
+        <option value="selection">selection sort</option>
+        <option value="quick">quicksort</option>
+      </select></div>
+    <div><label for="tamanho">tamanho da lista · <b id="vTamanho" style="color:#fff"></b></label>
+      <input type="range" id="tamanho" min="10" max="70" step="2" value="36"></div>
+    <div><label for="velocidade">velocidade · <b id="vVelocidade" style="color:#fff"></b></label>
+      <input type="range" id="velocidade" min="1" max="10" step="1" value="5"></div>
+  </div>
+
+  <div class="card">
+    <div class="barras" id="barras" role="img" aria-label="barras representando os valores sendo ordenados"></div>
+    <div class="acoes">
+      <button class="btn" id="play" type="button">ordenar</button>
+      <button class="btn ghost" id="passo" type="button">um passo</button>
+      <button class="btn ghost" id="embaralhar" type="button">embaralhar</button>
+    </div>
+    <div class="stats">
+      <div><b id="comparacoes">0</b>comparações</div>
+      <div><b id="trocas">0</b>trocas</div>
+      <div><b id="passos">0</b>passos</div>
+    </div>
+  </div>
+
+  <p class="explica card" id="explica"></p>
+
+  <p class="foot">cada passo é gravado antes da animação — dá pra pausar e avançar um por um, igual depurar código.<br><a href="../../#projetos">← voltar pros projetos</a></p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
